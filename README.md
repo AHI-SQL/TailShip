@@ -20,20 +20,6 @@ TailShip is a set of PowerShell scripts, built on [dbatools](https://dbatools.io
 
 ## How log shipping works
 
-```text
-   primary                         share                          secondary
- ┌──────────┐   LSBackup job    ┌──────────────┐   LSCopy job    ┌──────────┐
- │ database │ ── BACKUP LOG ──▶ │ \\srv\share  │ ──── copy ────▶ │ local    │
- │  ONLINE  │   every N min     │  <db>\*.trn  │   every N min   │ share    │
- └──────────┘                   └──────────────┘                 └────┬─────┘
-                                                      LSRestore job   │ RESTORE LOG
-                                                      every N min     ▼ WITH NORECOVERY
-                                                                 ┌──────────┐
-                                                                 │ database │
-                                                                 │RESTORING │
-                                                                 └──────────┘
-```
-
 Three SQL Server Agent jobs per database: the primary backs up its log to a share; the secondary copies the files to a share of its own and restores them. The secondary database stays `RESTORING`, a few minutes behind. A failover restores the last logs and brings it online.
 
 Log shipping works in the Standard, Web and Enterprise editions (not Express, which has no SQL Server Agent), across any distance, and with several secondaries. It is often used for disaster recovery and for migrations to a new server with a downtime of a few minutes. It does not fail over automatically: an operator decides, which these scripts make quick and safe.
