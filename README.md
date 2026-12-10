@@ -50,7 +50,7 @@ scripts\
     Invoke-LogShippingFailover.ps1 Planned failover with role reversal, or emergency failover
     Remove-LogShipping.ps1         Removes the configuration and jobs (and the secondary database)
 tests\
-    Invoke-TailShipTest.ps1     End-to-end test on two test instances
+    Invoke-TailShipTest.ps1        End-to-end test on two test instances
 ```
 
 Every script takes `-ConfigPath`, and `-SqlCredential` for a SQL Server login (Windows authentication otherwise). The scripts that change something support `-WhatIf` and `-Confirm`.
