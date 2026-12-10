@@ -38,7 +38,7 @@
     Drops the test databases and removes the log shipping files at the end, if every check passed.
 
 .EXAMPLE
-    .\tests\Invoke-LogShippingTest.ps1 -PrimaryInstance SQLTEST1 -SecondaryInstance SQLTEST2 `
+    .\tests\Invoke-TailShipTest.ps1 -PrimaryInstance SQLTEST1 -SecondaryInstance SQLTEST2 `
         -SharedPath \\FILESERVER01\LogShippingTest -CopyDestinationFolder '\\{0}\LogShippingCopy' -Cleanup
 #>
 [CmdletBinding()]

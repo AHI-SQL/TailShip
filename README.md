@@ -1,6 +1,8 @@
-# LogShipping
+# TailShip
 
-PowerShell scripts, built on [dbatools](https://dbatools.io), that set up, monitor, fail over and remove SQL Server log shipping for a list of databases, from one configuration file.
+**SQL Server log shipping with dbatools, from setup to a failover that loses no transaction.**
+
+TailShip is a set of PowerShell scripts, built on [dbatools](https://dbatools.io), that set up, monitor, fail over and remove SQL Server log shipping for a list of databases, from one configuration file.
 
 ## Contents
 
@@ -48,7 +50,7 @@ scripts\
     Invoke-LogShippingFailover.ps1 Planned failover with role reversal, or emergency failover
     Remove-LogShipping.ps1         Removes the configuration and jobs (and the secondary database)
 tests\
-    Invoke-LogShippingTest.ps1     End-to-end test on two test instances
+    Invoke-TailShipTest.ps1     End-to-end test on two test instances
 ```
 
 Every script takes `-ConfigPath`, and `-SqlCredential` for a SQL Server login (Windows authentication otherwise). The scripts that change something support `-WhatIf` and `-Confirm`.
@@ -154,10 +156,10 @@ Deletes the log shipping configuration and the jobs on both servers, whichever i
 
 ## Tests
 
-`tests\Invoke-LogShippingTest.ps1` runs the scripts on two **test** instances, as an operator would, and checks each result. It creates and drops the databases `LsTest_Sales` and `LsTest_Stock` on both instances, and starts the jobs itself instead of waiting for their schedules.
+`tests\Invoke-TailShipTest.ps1` runs the scripts on two **test** instances, as an operator would, and checks each result. It creates and drops the databases `LsTest_Sales` and `LsTest_Stock` on both instances, and starts the jobs itself instead of waiting for their schedules.
 
 ```powershell
-.\tests\Invoke-LogShippingTest.ps1 -PrimaryInstance SQLTEST1 -SecondaryInstance SQLTEST2 `
+.\tests\Invoke-TailShipTest.ps1 -PrimaryInstance SQLTEST1 -SecondaryInstance SQLTEST2 `
     -SharedPath \\FILESERVER01\LogShippingTest -CopyDestinationFolder '\\{0}\LogShippingCopy' -Cleanup
 ```
 
