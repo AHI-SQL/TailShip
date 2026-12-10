@@ -1,0 +1,3 @@
+# Real configurations stay out of the repository: only the example is versioned.
+config/*.psd1
+!config/LogShipping.example.psd1
